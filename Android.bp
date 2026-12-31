@@ -67,6 +67,64 @@ cc_prebuilt_library_shared {
     system_shared_libs: [],
 }
 
+// Configstore HIDL libraries required by libui-v28 (removed upstream in Android 17).
+cc_prebuilt_library_shared {
+    name: "android.hardware.configstore@1.0",
+    owner: "huawei",
+    soc_specific: true,
+    compile_multilib: "both",
+    target: {
+        android_arm: {
+            srcs: ["vndk/v28/arm/android.hardware.configstore@1.0.so"],
+        },
+        android_arm64: {
+            srcs: ["vndk/v28/arm64/android.hardware.configstore@1.0.so"],
+        },
+    },
+    strip: { none: true },
+    check_elf_files: false,
+    stl: "none",
+    system_shared_libs: [],
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.configstore@1.1",
+    owner: "huawei",
+    soc_specific: true,
+    compile_multilib: "both",
+    target: {
+        android_arm: {
+            srcs: ["vndk/v28/arm/android.hardware.configstore@1.1.so"],
+        },
+        android_arm64: {
+            srcs: ["vndk/v28/arm64/android.hardware.configstore@1.1.so"],
+        },
+    },
+    strip: { none: true },
+    check_elf_files: false,
+    stl: "none",
+    system_shared_libs: [],
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.configstore-utils",
+    owner: "huawei",
+    soc_specific: true,
+    compile_multilib: "both",
+    target: {
+        android_arm: {
+            srcs: ["vndk/v28/arm/android.hardware.configstore-utils.so"],
+        },
+        android_arm64: {
+            srcs: ["vndk/v28/arm64/android.hardware.configstore-utils.so"],
+        },
+    },
+    strip: { none: true },
+    check_elf_files: false,
+    stl: "none",
+    system_shared_libs: [],
+}
+
 // Architecture-specific declarations for the unchanged EMUI shared libraries.
 // See proprietary-libraries.mk for product installation.
 
